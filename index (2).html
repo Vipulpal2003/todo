@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>My To-Do List 📝</h1>
+        <p>Manage your daily tasks</p>
+
+        <div class="input-box">
+            <input type="text" id="taskInput"
+            placeholder="Enter your task">
+
+            <button onclick="addTask()">Add +</button>
+        </div>
+
+        <div class="stats">
+            <span id="total">Total: 0</span>
+            <span id="completed">Completed: 0</span>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+    <style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    color: gray;
+    margin-bottom: 25px;
+}
+
+.input-box {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 18px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4c5bd4;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 15px;
+    color: #555;
+    font-size: 14px;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    background: #f3f4f6;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+li.done span {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete {
+    background: #ff4d4d;
+    padding: 8px 12px;
+}
+
+.delete:hover {
+    background: #d93636;
+}
+
+.task-check {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+    </style>
+    <script>
+
+let tasks = [];
+
+// Add Task Function
+function addTask() {
+
+    let input = document.getElementById("taskInput");
+
+    let task = input.value.trim();
+
+    if (task === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({
+        text: task,
+        completed: false
+    });
+
+    input.value = "";
+
+    displayTasks();
+}
+
+
+// Display Tasks Function
+function displayTasks() {
+
+    let taskList = document.getElementById("taskList");
+
+    taskList.innerHTML = "";
+
+    let completedCount = 0;
+
+    tasks.forEach(function(task, index) {
+
+        let li = document.createElement("li");
+
+        // Checkbox
+        let checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.className = "task-check";
+        checkbox.checked = task.completed;
+
+        checkbox.onclick = function() {
+
+            tasks[index].completed = checkbox.checked;
+
+            displayTasks();
+        };
+
+
+        // Task Text
+        let span = document.createElement("span");
+
+        span.innerText = task.text;
+
+        if (task.completed) {
+
+            li.classList.add("done");
+
+            completedCount++;
+        }
+
+
+        // Delete Button
+        let deleteBtn = document.createElement("button");
+
+        deleteBtn.innerText = "Delete";
+
+        deleteBtn.className = "delete";
+
+        deleteBtn.onclick = function() {
+
+            tasks.splice(index, 1);
+
+            displayTasks();
+        };
+
+
+        // Add Elements
+        li.appendChild(checkbox);
+
+        li.appendChild(span);
+
+        li.appendChild(deleteBtn);
+
+        taskList.appendChild(li);
+
+    });
+
+
+    // Total Tasks
+    document.getElementById("total").innerText =
+        "Total: " + tasks.length;
+
+
+    // Completed Tasks
+    document.getElementById("completed").innerText =
+        "Completed: " + completedCount;
+
+}
+
+
+// Enter Key Function
+document.getElementById("taskInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        addTask();
+
+    }
+
+});
+
+    </script>
+</body>
+</html>
